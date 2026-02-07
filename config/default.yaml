@@ -1,0 +1,60 @@
+# Default simulation configuration
+# ----------------------------------
+# These values can be overridden via command-line arguments.
+
+simulation:
+  initial_value: 100.0     # X_0: starting price or rate
+  start_time: 0.0          # t_0
+  end_time: 1.0            # t_n (1.0 = one year)
+  n_steps: 252             # Number of time steps (252 = daily for equity)
+  m_paths: 1000            # Number of independent sample paths
+  scheme: euler_maruyama   # Discretization: euler_maruyama | milstein | strang_splitting
+  seed: 42                 # RNG seed for reproducibility (null for random)
+
+# Process-specific parameters
+# Uncomment and modify the section for your chosen process.
+
+process:
+  name: geometric_brownian_motion
+  params:
+    mu: 0.05       # drift (annualized expected return)
+    sigma: 0.20    # volatility (annualized)
+
+# Examples of other processes:
+#
+# process:
+#   name: ornstein_uhlenbeck
+#   params:
+#     mu: 0.05       # long-run mean
+#     sigma: 0.15    # volatility
+#     theta: 2.0     # mean-reversion speed
+#
+# process:
+#   name: cox_ingersoll_ross
+#   params:
+#     mu: 0.05       # long-run mean
+#     sigma: 0.1     # volatility
+#     theta: 0.5     # mean-reversion speed
+#
+# process:
+#   name: hull_white
+#   params:
+#     alpha: 0.1     # mean-reversion speed
+#     sigma: 0.01    # volatility
+#     theta: 0.05    # mean-reversion level
+#
+# process:
+#   name: merton_jump_diffusion
+#   params:
+#     mu: 0.05       # drift
+#     sigma: 0.2     # diffusion volatility
+#     lam: 5.0       # jump intensity (jumps per year)
+#     jump_mean: 0.0 # mean jump size
+#     jump_std: 0.02 # jump size std dev
+
+output:
+  save_plot: true
+  plot_path: output/trajectories.png
+  save_csv: false
+  csv_path: output/paths.csv
+  show_plot: false
